@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="BrandForge — AI-powered brand & social media management platform for businesses and personal brands." />
+  <title>BrandForge — Democratizing Social Media Growth</title>
+  <style>
+    :root{
+      --bg-start:#0d1b3f;
+      --bg-end:#1b2a73;
+      --neon:#b6ff2e;
+      --neon-weak:#b6ff2e33;
+      --pill:#ffffff0f;
+      --pill-border:#ffffff26;
+      --white:#fff;
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{height:100%}
+    html{
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      line-height:1.4;
+      color:var(--white);
+      background: radial-gradient(1000px 600px at 50% 0%, #3d4fe6 0%, transparent 70%), linear-gradient(180deg, var(--bg-start), var(--bg-end));
+      overflow-x:hidden;
+    }
+    header.hero, section, main{
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:48px 24px}
+    .hero{position:relative;padding-top:120px;align-items:center;text-align:center}
+    .swirl,.swirl2,.crystal{position:absolute;inset:auto;pointer-events:none}
+    .swirl{width:1200px;height:1200px;left:50%;top:-200px;transform:translateX(-50%);
+      background: conic-gradient(from 180deg at 50% 50%, #102c8a, #2a4bd8, #10306b, #2b6fbf, #102c8a);
+      border-radius:50%;opacity:.18;mix-blend-mode:screen;filter:blur(70px)}
+    .swirl2{width:1000px;height:1000px;left:60%;top:-160px;transform:translateX(-50%) rotate(25deg);
+      background: radial-gradient(40% 60% at 50% 50%, #5fd5ff44 10%, transparent 65%);
+      border-radius:50%;opacity:.6;filter:blur(10px)}
+    .crystal{width:680px;height:680px;left:50%;top:120px;transform:translateX(-50%) rotate(15deg);
+      background:
+        radial-gradient(120px 180px at 20% 20%, #75e7ff66, transparent 60%),
+        radial-gradient(140px 220px at 80% 30%, #7b6cff66, transparent 60%),
+        radial-gradient(200px 140px at 40% 80%, #00ffc866, transparent 60%),
+        radial-gradient(260px 260px at 60% 60%, #6ee7ff33, transparent 60%);
+      filter: blur(22px) saturate(150%);opacity:.55}
+    .headline{
+      font-size:clamp(36px,9vw,84px);
+      line-height:1.08;
+      margin:0 auto 18px;
+      font-weight:800;
+      letter-spacing:-.02em;
+      max-width:980px;
+    }
+    .sub{
+      margin:0 auto 24px;
+      max-width:760px;
+      color:#e5e7eb;
+      font-size:clamp(18px,2.6vw,22px);
+      text-align:center;
+      line-height:1.45;
+    }
+    .cta{display:inline-block;margin-top:8px;background:var(--neon);color:#08110d;font-weight:800;padding:16px 28px;border-radius:999px;box-shadow:0 10px 30px var(--neon-weak);transition:transform .15s ease, box-shadow .15s ease}
+    .cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px var(--neon-weak)}
+    .badge{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;margin:6px;border-radius:999px;background:var(--pill);border:1px solid var(--pill-border);backdrop-filter: blur(6px)}
+    .badge svg{width:16px;height:16px;flex:none}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;margin:16px 0 6px}
+    .stage{position:relative;margin-top:40px}
+    .desktop{margin:0 auto;margin-top:34px;width:min(100%,1000px);background:#f8fafc;color:#0f1221;border-radius:18px;box-shadow: var(--shadow);overflow:hidden;border:1px solid #e5e7eb}
+    .window-chrome{display:flex;gap:8px;padding:12px 16px;background:#eef2ff;border-bottom:1px solid #e5e7eb}
+    .dot{width:12px;height:12px;border-radius:999px}
+    .dot.red{background:#ff6b6b}.dot.yellow{background:#ffd166}.dot.green{background:#51cf66}
+    .editor{display:grid;grid-template-columns:1.2fr 360px;gap:0;min-height:420px}
+    .editor-main{padding:22px 24px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+    .tool{background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:8px 10px;font-size:14px;color:#111827}
+    .text-title{font-weight:700;font-size:20px;margin:6px 0 12px}
+    .text-area{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px;min-height:220px;color:#111827}
+    .editor-side{border-left:1px solid #e5e7eb;background:#f5f7fb;padding:18px 16px}
+    .side-title{font-weight:800;margin:0 0 10px}
+    .progress{display:flex;flex-direction:column;gap:10px}
+    .step{display:flex;align-items:center;gap:10px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:10px}
+    .step .tag{margin-left:auto;font-size:12px;padding:4px 8px;border-radius:999px;background:#ecfeff;color:#0369a1;border:1px solid #bae6fd}
+    .ready{background:#eaffea;color:#065f46;border:1px solid #bbf7d0}
+    .floating{position:absolute;inset:auto;backdrop-filter: blur(8px)}
+    .insta{left:6%;bottom:-28px;width:260px;background:#ffffff;color:#111827;border-radius:16px;border:1px solid #e5e7eb;box-shadow: var(--shadow);overflow:hidden}
+    .insta .img{background:linear-gradient(135deg,#e66465,#9198e5);height:140px}
+    .insta .meta{padding:10px 12px;font-size:13px}
+    .analytics{right:5%;bottom:-34px;display:flex;flex-direction:column;gap:12px}
+    .card-mini{width:220px;background:#10172a99;border:1px solid #334155;border-radius:16px;box-shadow: var(--shadow);padding:12px 14px}
+    .card-mini h4{margin:0 0 6px;font-size:12px;color:#bcd2ff;font-weight:600}
+    .spark{width:100%;height:36px;background:linear-gradient(90deg, #5cf2ff22, #b6ff2e33);border-radius:8px}
+    .integrations{left:10%;top:-26px;width:290px;background:#10172a99;border:1px solid #334155;border-radius:16px;box-shadow: var(--shadow);padding:12px 14px}
+    .logos{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+    .logo{width:34px;height:34px;border-radius:999px;background:#0b1226;border:1px solid #3b82f6;display:grid;place-items:center;font-weight:800}
+    .logo.ig{border-color:#f97316}.logo.li{border-color:#0ea5e9}.logo.tt{border-color:#111827}.logo.fb{border-color:#60a5fa}.logo.x{border-color:#94a3b8}
+    .bubble{
+      position:absolute;right:10%;top:-36px;background:#ffffff;color:#111827;border-radius:18px;border:1px solid #e5e7eb;
+      padding:16px 18px;max-width:320px;box-shadow: var(--shadow)
+    }
+    .bubble:after{content:"";position:absolute;bottom:-10px;left:24px;border-width:10px;border-style:solid;border-color:#ffffff transparent transparent transparent;filter:drop-shadow(0 2px 2px rgba(0,0,0,.06))}
+    .bubble small{display:block;color:#6b7280;margin-top:6px}
+    .avatar{width:28px;height:28px;border-radius:999px;background:linear-gradient(135deg,#84fab0,#8fd3f4);border:2px solid #fff;display:inline-block;margin-right:8px;vertical-align:-9px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media (max-width: 1024px){
+      .editor{grid-template-columns:1fr}
+      .editor-side{border-left:none;border-top:1px solid #e5e7eb}
+      .integrations{top:-22px;left:4%}
+      .bubble{right:4%}
+      .analytics{right:2%}
+    }
+    @media (max-width: 640px){
+      .insta{left:2%;bottom:-22px;width:220px}
+      .analytics{display:none}
+      .integrations{display:none}
+      .bubble{left:50%;transform:translateX(-50%);right:auto;top:-28px}
+    }
+    footer{padding:36px 24px;text-align:center;color:#b9c2ff7a;font-size:14px}
+
+    /* === Reveal Animations (Problem) === */
+    .reveal-up{opacity:0;transform:translateY(20px);transition:opacity .6s ease, transform .6s ease}
+    .reveal-up.in{opacity:1;transform:none}
+    .pillar-card{opacity:0;transform:translateY(24px);transition:opacity .6s ease, transform .6s ease}
+    .pillar-card.in{opacity:1;transform:none}
+    .pillars .pillar-card:nth-child(1){transition-delay:.05s}
+    .pillars .pillar-card:nth-child(2){transition-delay:.15s}
+    .pillars .pillar-card:nth-child(3){transition-delay:.25s}
+    .pillars .pillar-card:nth-child(4){transition-delay:.35s}
+
+    .problem-section,
+    .market-section{
+      position:relative;
+      color:#fff;
+      overflow:hidden;
+      isolation:isolate;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .problem-section::before,
+    .market-section::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background: radial-gradient(1400px 700px at 50% -10%, #3d4fe6 0%, transparent 70%), linear-gradient(180deg, var(--bg-start), var(--bg-end));
+      z-index:-1;
+    }
+    .problem,
+    .market{
+      padding:120px 24px;
+      text-align:center;
+      color:#fff;
+    }
+    .problem h2,
+    .market h2{
+      font-size:clamp(36px,9vw,84px);
+      line-height:1.08;
+      margin:0 0 18px;
+      font-weight:800;
+      color:#fff;
+    }
+    .problem p,
+    .market p.lead{
+      max-width:900px;
+      margin:0 auto 56px;
+      font-size:clamp(18px,3vw,24px);
+      color:#d1d5db;
+      line-height:1.45;
+    }
+    .plan-list{
+      list-style:none;
+      margin:12px 0 0;
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      font-size:16px;
+      line-height:1.5;
+      color:#e5e7eb;
+    }
+    .plan-list .with-dot{
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+    }
+    .plan-list .with-dot::before{
+      content:"";
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:#b6ff2e;
+      margin-top:6px;
+      flex:none;
+    }
+    .plan-card{
+      position:relative;
+      padding-bottom:96px !important;
+    }
+    /* === Competitive Comparison === */
+    .comparison{
+      position:relative;
+      background:#f8f9ff;
+      color:#0f172a;
+      padding:120px 24px;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .comparison::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:url('https://static.tildacdn.net/tild6631-6633-4465-b233-643466623061/Group_1321314355.svg') center/1100px no-repeat;
+      opacity:.2;
+      pointer-events:none;
+    }
+    .comparison .container{
+      position:relative;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .comparison header{
+      text-align:center;
+      margin-bottom:48px;
+    }
+    .comparison h2{
+      margin:0;
+      font-size:clamp(28px,4vw,48px);
+      font-weight:800;
+      letter-spacing:-.01em;
+      color:#0f172a;
+    }
+    .comparison p.lead{
+      margin:16px auto 0;
+      max-width:680px;
+      color:#475569;
+      font-size:clamp(16px,2vw,19px);
+    }
+    .comparison table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      background:#fff;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 24px 48px rgba(15,23,42,.12);
+    }
+    .comparison thead th{
+      background:#1f2937;
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      padding:18px 20px;
+      text-align:center;
+      border-right:1px solid rgba(255,255,255,.1);
+    }
+    .comparison thead th:first-child{
+      text-align:left;
+      padding-left:28px;
+    }
+    .comparison tbody td{
+      padding:16px 20px;
+      text-align:center;
+      border-top:1px solid #e2e8f0;
+      border-right:1px solid #e2e8f0;
+      font-size:15px;
+      color:#334155;
+    }
+    .comparison tbody td:first-child{
+      text-align:left;
+      font-weight:600;
+      padding-left:28px;
+    }
+    .comparison tbody td:last-child{color:#10b981;font-weight:700}
+    .comparison tbody tr:nth-child(even){background:#f8fafc}
+    .comparison tbody tr:hover{background:#eef2ff}
+
+    /* === Launch Plan Timeline === */
+
+    .launch-grid{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(1,minmax(0,1fr));
+      gap:24px;
+    }
+    .launch-card{
+      background:rgb(24, 39, 103);
+      border:1px solid rgba(148,163,184,.35);
+      border-radius:20px;
+      padding:24px;
+      box-shadow:0 20px 40px rgba(2,6,23,.35);
+      color:#e2e8f0;
+    }
+    .launch-card strong{color:#b6ff2e}
+    @media (min-width: 768px){
+      .launch-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+    }
+    .plan-price{
+      font-size:32px;
+      font-weight:700;
+      color:#b6ff2e;
+      position:absolute;
+      right:28px;
+      bottom:28px;
+    }
+    @media (max-width: 640px){
+      .problem,
+      .market{
+        padding:80px 20px;
+      }
+    }
+
+    /* === Solution Section === */
+    .solution-wrap{background:#f0f1f1;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+    .solution{max-width:1200px;margin:0 auto;padding:120px 24px;text-align:center;color:#0f1221}
+    .solution h2{font-size:clamp(28px,4.4vw,54px);line-height:1.08;margin:0 0 14px;font-weight:900;letter-spacing:-.01em;color:#4775ff;}
+    .solution p.sub{color:#4b5563;max-width:900px;margin:0 auto 56px;font-size:clamp(16px,2vw,20px);line-height:1.5}
+    .solution .journey-track{
+      margin-top:56px;
+    }
+    .orbits{position:relative;max-width:980px;margin:0 auto;height:660px}
+    
+    .rings{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
+      background-image:url('https://static.tildacdn.net/tild3235-3530-4437-b231-303037393565/Group_1321314349.png');
+      background-position:center center;background-repeat:no-repeat;background-size:contain;
+    }
+
+    
+    
+    .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(26vw,220px);height:min(26vw,220px);border-radius:28px;
+      background: radial-gradient(120px 140px at 40% 30%, #8ab6ff, #6b8dff) , radial-gradient(circle at 60% 70%, #a78bfa, #6ee7ff);
+      box-shadow: 0 20px 60px rgba(59,130,246,.45), 0 0 80px 20px rgba(139,92,246,.25);
+      display:grid;place-items:center;color:#fff;font-weight:900;letter-spacing:.02em;}
+    .core::after{content:"";position:absolute;inset:-24%;border-radius:50%;background: radial-gradient(circle, rgba(139,92,246,.18), transparent 60%);z-index:-1;filter:blur(10px)}
+    .core span{font-size:clamp(18px,2.6vw,22px)}
+    .bubble{position:absolute;width:168px;height:168px;border-radius:999px;background:#ffffff;border:1px solid #e5e7eb;box-shadow:0 10px 30px rgba(0,0,0,.08);
+      display:flex;flex-direction:column;justify-content:center;align-items:center;padding:14px;text-align:center;animation:float 6s ease-in-out infinite}
+    .bubble svg{width:26px;height:26px;margin-bottom:8px}
+    .bubble small{font-size:13px;color:#374151}
+    50%{transform:translate(var(--tx,0), calc(var(--ty,0) - 12px))}}
+    
+    
+    
+    
+    
+    
+    .muted{color:#6b7280}
+    @media (max-width: 1024px){.orbits{height:720px}.b2{right:4%}.b3{left:4%}.b4{left:8%}.b5{right:8%}}
+    @media (max-width: 780px){
+      .orbits{height:auto;display:grid;grid-template-columns:1fr;gap:22px}
+      .rings,.b1,.b2,.b3,.b4,.b5,
+      .core{position:static;transform:none;margin:0 auto}
+      .bubble{width:100%;height:auto;border-radius:18px;flex-direction:row;gap:10px;justify-content:flex-start}
+      .bubble svg{margin:0}
+      
+    }
+  
+    /* Orbit layout (7cm radius) */
+    .orbit{position:absolute;left:50%;top:50%;transform-origin:center;pointer-events:none}
+    .orbit .bubble{position:absolute;left:0;top:0;transform-origin:center;pointer-events:auto}
+    .orbit1{transform:rotate(0deg)}
+    .orbit1 .bubble{transform:translate(var(--radius)) rotate(0deg)}
+    .orbit2{transform:rotate(72deg)}
+    .orbit2 .bubble{transform:translate(var(--radius)) rotate(-72deg)}
+    .orbit3{transform:rotate(144deg)}
+    .orbit3 .bubble{transform:translate(var(--radius)) rotate(-144deg)}
+    .orbit4{transform:rotate(216deg)}
+    .orbit4 .bubble{transform:translate(var(--radius)) rotate(-216deg)}
+    .orbit5{transform:rotate(288deg)}
+    .orbit5 .bubble{transform:translate(var(--radius)) rotate(-288deg)}
+    /* Keep bubbles round and animate inner content only */
+    .bubble{width:168px;height:168px;border-radius:999px;background:#ffffff;border:1px solid #e5e7eb;box-shadow:0 10px 30px rgba(0,0,0,.08);
+      display:flex;align-items:center;justify-content:center;padding:0;text-align:center}
+    .bubble-inner{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+    .bubble svg{width:26px;height:26px;margin-bottom:8px}
+    .bubble small{font-size:13px;color:#374151}
+    50%{transform:translateY(-12px)}}
+
+  
+    @media (max-width: 1024px){
+      .orbits{ --radius: 220px; }
+    }
+    @media (max-width: 780px){
+      .orbits{ --radius: 150px; }
+      .orbit{ position: absolute; left: 50%; top: 50%; }
+    }
+
+  
+    /* === Side stacks for rectangular cards === */
+    .orbits{position:relative}
+    .side-stack{
+      position:absolute;top:50%;transform:translateY(-50%);
+      display:flex;flex-direction:column;gap:16px;z-index:5;
+      width:560px;
+    }
+    .side-stack.left{right:100%;margin-right:-7cm}
+    .side-stack.right{left:100%;margin-left:-7cm}
+    .feature-card{
+      background:#ffffff;border:1px solid #e5e7eb;border-radius:16px;
+      box-shadow:0 10px 30px rgba(0,0,0,.08); padding: 24px 28px;
+      display:flex;gap:10px;align-items:flex-start;text-align:left;color:#0f1221
+    }
+    .feature-card svg{width:22px;height:22px;flex:none;margin-top:2px}
+    .feature-card .text{font-size:16px;line-height:1.55}
+    .feature-card .text strong{display:block;font-size:18px;margin-bottom:6px}
+    /* Hide previous circular orbit bubbles */
+    .orbit{display:none}
+    /* Responsive: on small screens, stacks go below the orbits and full width */
+    @media (max-width: 1024px){
+      .side-stack{position:static;transform:none;width:100%;margin:0}
+      .solution .orbits{display:grid;gap:18px}
+      .side-stack.left, .side-stack.right{order:2}
+    }
+
+  
+    /* === Solution Demonstration === */
+    .solution-demo{
+      background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+      color:#fff;
+      padding:120px 24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .solution-demo .grid{
+      display:flex;align-items:center;gap:40px;flex-wrap:wrap;max-width:2000px;margin:0 auto;
+    }
+    .solution-demo h2{
+      font-weight:800;letter-spacing:-.01em;
+      font-size:clamp(28px,4vw,48px);line-height:1.1;margin:0;
+    }
+    .solution-demo .left,.solution-demo .right{flex:1;min-width:800px}
+    .solution-demo .media-card{
+      position:relative;
+      border-radius:16px;
+      overflow:hidden;
+    }
+    .solution-demo img{
+      width:100%;height:auto;display:block;
+      border-radius:16px;
+      box-shadow:0 20px 60px rgba(0,0,0,.35);
+    }
+    .solution-demo .overlay-cards{
+      position:absolute;
+      top:10%;
+      right:6%;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      max-width:52%;
+      pointer-events:none;
+    }
+    .solution-demo .overlay-card{
+      background:#fff;
+      color:#0f172a;
+      border-radius:14px;
+      border:1px solid rgba(226,232,240,0.7);
+      box-shadow:0 16px 40px rgba(15,23,42,0.25);
+      padding:16px 18px;
+      pointer-events:auto;
+    }
+    .solution-demo .overlay-card strong{
+      display:block;
+      font-size:15px;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:#0f172a;
+    }
+    .solution-demo .overlay-card p{
+      margin:8px 0 0;
+      font-size:14px;
+      line-height:1.45;
+      color:#475569;
+    }
+    .solution-demo .panel-label{
+      font-size:18px;
+      font-weight:700;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:#b6ff2e;
+      margin:0 0 12px;
+    }
+    .solution-demo .bubble-stack{
+      position:absolute;
+      top:50%;
+      right:-28px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      transform:translateY(-50%);
+      z-index:2;
+      pointer-events:none;
+    }
+    .solution-demo .bubble-dot{
+      width:62px;
+      height:62px;
+      border-radius:50%;
+      background:linear-gradient(145deg,#f8fafc,#cbd5f5);
+      border:1px solid rgba(148,163,184,0.35);
+      box-shadow:0 16px 32px rgba(15,23,42,0.25);
+    }
+    .solution-demo .left-bubbles{
+      position:absolute;
+      top:50%;
+      left:-46px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      transform:translateY(-50%);
+      z-index:2;
+      pointer-events:none;
+    }
+    .solution-demo .left-bubbles .bubble{
+      position:relative;
+      right:auto;
+      top:auto;
+      width:150px;
+      height:150px;
+      animation:none;
+      box-shadow:0 18px 40px rgba(15,23,42,0.23);
+    }
+    .solution-demo .left-bubbles .bubble:after{display:none}
+    .solution-demo .left-bubbles .bubble-inner{padding:18px}
+    @media (max-width: 780px){
+      .solution-demo .overlay-cards{
+        position:static;
+        max-width:100%;
+        margin-top:16px;
+        pointer-events:auto;
+      }
+      .solution-demo .overlay-card{
+        box-shadow:0 10px 28px rgba(15,23,42,0.18);
+      }
+      .solution-demo .bubble-stack{
+        position:static;
+        transform:none;
+        flex-direction:row;
+        justify-content:flex-end;
+        margin-top:18px;
+        gap:10px;
+      }
+      .solution-demo .bubble-dot{
+        width:48px;
+        height:48px;
+      }
+      .solution-demo .left-bubbles{
+        position:static;
+        transform:none;
+        flex-direction:row;
+        justify-content:flex-start;
+        margin-top:18px;
+        gap:10px;
+      }
+      .solution-demo .left-bubbles .bubble{
+        width:120px;
+        height:120px;
+      }
+    }
+
+    /* === Customer Journey Section === */
+    .journey{
+      background:#f8f9ff;
+      color:#0f172a;
+      padding:120px 24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+    }
+    .journey .container{
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .journey header{
+      margin-bottom:56px;
+      text-align:center;
+    }
+    .journey h2{
+      margin:0 0 14px;
+      font-size:clamp(28px,4.4vw,54px);
+      line-height:1.08;
+      font-weight:900;
+      letter-spacing:-.01em;
+      color:#4775ff;
+    }
+    .journey p.lead{
+      margin:0 auto;
+      color:#4b5563;
+      font-size:clamp(16px,2vw,20px);
+      line-height:1.5;
+      max-width:900px;
+    }
+    .journey-track{
+      position:relative;
+      background:#eef1ff;
+      border-radius:28px;
+      padding:48px 32px;
+      box-shadow:0 30px 70px rgba(15,23,42,.12);
+      overflow:hidden;
+    }
+    .journey-track::before{
+      content:"";
+      position:absolute;
+      top:120px;
+      left:10%;
+      right:10%;
+      height:4px;
+      border-radius:999px;
+      background:linear-gradient(90deg,#3b82f6,#6366f1);
+      opacity:.35;
+      display:none;
+    }
+    .journey-grid{
+      display:grid;
+      grid-template-columns:repeat(1,minmax(0,1fr));
+      gap:32px;
+    }
+    .journey-step{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      gap:14px;
+    }
+    .journey-step .stage-title{
+      font-size:15px;
+      font-weight:700;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      color:#475569;
+    }
+    .journey-step .stage-index{
+      width:64px;
+      height:64px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#3b82f6,#6366f1);
+      color:#fff;
+      font-weight:800;
+      font-size:18px;
+      display:grid;
+      place-items:center;
+      box-shadow:0 14px 30px rgba(79,70,229,.35);
+      position:relative;
+      z-index:1;
+    }
+    .journey-step .connector{
+      width:2px;
+      height:40px;
+      background:#cbd5f5;
+    }
+    .journey-card{
+      background:#fff;
+      border-radius:18px;
+      padding:22px 24px;
+      box-shadow:0 18px 40px rgba(15,23,42,.12);
+      width:100%;
+      max-width:260px;
+      min-height:252.25px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .journey-card p{
+      margin:0;
+      font-size:15px;
+      line-height:1.55;
+      color:#525f77;
+    }
+    .journey-card .accent-brand{
+      color:#475569;
+      font-weight: 700;
+    }
+    @media (min-width: 768px){
+      .journey-track{padding:56px 48px;}
+      .journey-track::before{display:block;}
+      .journey-grid{
+        grid-template-columns:repeat(5,minmax(0,1fr));
+        gap:28px;
+      }
+      .journey-step{
+        gap:18px;
+      }
+      .journey-card{max-width:100%;}
+      .journey-step .connector{
+        height:44px;
+      }
+    }
+
+    /* Hide Competitive Edge section */
+    section[aria-labelledby="edge-title"]{
+      display:none;
+    }
+
+    /* Hide Pricing/Licensing section */
+    .market-section + .market-section{
+      display:none;
+    }
+
+  </style>
+</head>
+<body>
+  <header class="container hero" role="banner">
+    <div class="swirl" aria-hidden="true"></div>
+    <div class="swirl2" aria-hidden="true"></div>
+    <div class="crystal" aria-hidden="true"></div>
+
+    <div class="content" style="width:100%">
+      <h1 class="headline reveal-up">Democratizing Social Media Growth for Businesses and Personal Brands</h1>
+      <p class="sub reveal-up">BrandForge makes building a strong online presence effortless.</p>
+
+      <div class="chips reveal-up" aria-label="Key features">
+        <span class="badge" aria-label="Multi-agent AI editor">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l2.5 5 5 .7-3.7 3.6.9 5-4.7-2.5L7.3 17l.9-5L4.5 8.7l5-.7L12 3z" stroke="#9bdcff" stroke-width="1.5"/></svg>
+          <span>multi-agent AI editor</span>
+        </span>
+        <span class="badge" aria-label="On-brand visuals">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" stroke="#b6ff2e" stroke-width="1.5"/><circle cx="8" cy="11" r="3" stroke="#b6ff2e" stroke-width="1.5"/><path d="M12 12l3 3 4-5" stroke="#b6ff2e" stroke-width="1.5"/></svg>
+          <span>on-brand visuals</span>
+        </span>
+        <span class="badge" aria-label="Smart scheduling">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#9bdcff" stroke-width="1.5"/><path d="M8 3v4M16 3v4" stroke="#9bdcff" stroke-width="1.5"/><path d="M7 12h5" stroke="#9bdcff" stroke-width="1.5"/></svg>
+          <span>smart scheduling</span>
+        </span>
+        <span class="badge" aria-label="Your tone of voice">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 20l3-7h6l3-6" stroke="#b6ff2e" stroke-width="1.5"/><circle cx="17" cy="7" r="2" stroke="#b6ff2e" stroke-width="1.5"/></svg>
+          <span>your tone of voice</span>
+        </span>
+        <span class="badge" aria-label="Intelligent analytics">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V6M10 18V9M16 18V3M22 20H2" stroke="#9bdcff" stroke-width="1.5"/></svg>
+          <span>intelligent analytics</span>
+        </span>
+      </div>
+
+      <a href="#learn-more" class="cta reveal-up" role="button" aria-label="Learn more about BrandForge">Learn more</a>
+
+      <div class="stage" aria-describedby="mockup-caption">
+        <div class="desktop" role="img" aria-label="BrandForge Dashboard">
+          <img src="Brandforge_dashboard.png" alt="BrandForge dashboard showing analytics, engagement metrics, and content calendar with scheduled posts" style="width:100%;height:auto;display:block;border-radius:18px;">
+        </div>
+
+        <!-- <div class="floating insta" aria-label="Instagram post preview">
+          <div class="img" aria-hidden="true"></div>
+          <div class="meta">
+            <strong>@brandforge</strong><br>
+            New post: Publishing 3x more with AI — without sounding like a robot.
+          </div>
+        </div> -->
+
+        <div class="floating analytics" aria-label="Analytics cards">
+          <div class="card-mini">
+            <h4>Total visits</h4>
+            <div class="spark" aria-hidden="true"></div>
+            <div style="margin-top:6px;font-size:12px">54,081</div>
+          </div>
+        </div>
+
+        <div class="floating integrations" aria-label="Integrations">
+          <strong>Integrate</strong>
+          <div class="logos" role="list">
+            <div class="logo ig" role="listitem" title="Instagram">IG</div>
+            <div class="logo li" role="listitem" title="LinkedIn">in</div>
+            <div class="logo tt" role="listitem" title="TikTok">Tik</div>
+            <div class="logo fb" role="listitem" title="Facebook">f</div>
+            <div class="logo x" role="listitem" title="X / Twitter">X</div>
+          </div>
+        </div>
+
+        <!-- <div class="bubble" aria-live="polite">
+          <span class="avatar" aria-hidden="true"></span>
+          “Finally, a tool that feels like my own brand team — but powered by AI.”
+          <small>— Maya R., Growth Consultant</small>
+        </div> -->
+      </div>
+
+      <p id="mockup-caption" class="sr-only">Hero shows a light-themed content editor and a progress feed indicating AI agents completing research, draft, critique, and refine steps, with floating analytics and integrations cards.</p>
+    </div>
+  </header>
+
+  <!-- Problem Statement (animated) -->
+  <section class="problem-section">
+    <div class="problem container">
+      <h2 class="reveal-up">
+      207M Creators. Most are burning out.
+    </h2>
+    <p class="reveal-up">
+      91% already use AI, but today’s tools are fragmented and generic, leaving personal brands without an authentic social presence.
+    </p>
+      <div class="pillars" style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;text-align:left;max-width:1100px;margin:0 auto">
+        <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0 0 12px;font-size:20px;color:#b6ff2e">Content Overload</h3>
+          <p style="margin:0;color:#e5e7eb">Competition makes it tough to cut through the noise.</p>
+        </div>
+      <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+        <h3 style="margin:0 0 12px;font-size:20px;color:#b6ff2e">Differentiation Struggles</h3>
+        <p style="margin:0;color:#e5e7eb">Similar formats and trends make personal brands blend instead of stand out.</p>
+      </div>
+      <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+        <h3 style="margin:0 0 12px;font-size:20px;color:#b6ff2e">Authenticity Concerns</h3>
+          <p style="margin:0;color:#e5e7eb">Audiences are skeptical of AI-generated or overly polished content.</p>
+        </div>
+        <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0 0 12px;font-size:20px;color:#b6ff2e">Costly Alternatives</h3>
+          <p style="margin:0;color:#e5e7eb">Agencies and freelancers are expensive, while DIY tools often lack strategy and scalability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The solution -->
+  <section class="solution-wrap">
+    <div class="solution">
+      <h2 class="reveal-up">BrandForge is an AI team of strategist, copywriter, designer, and analyst — without the payroll.</h2>
+      <p class="sub reveal-up">BrandForge is your always-on brand assistant, guiding strategy, generating authentic content, and learning what works — so you can focus on growth.</p>
+
+      <div class="journey-track">
+        <div class="journey-grid">
+          <div class="journey-step reveal-up">
+            <span class="stage-title">Onboard</span>
+            <span class="stage-index">01</span>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="journey-card">
+              <p>Create your <span class="accent-brand">brand profile</span>, define your goals, <span class="accent-brand"> content themes </span>, target <span class="accent-brand">audience</span> and your <span class="accent-brand">tone of voice</span>.</p>
+            </div>
+          </div>
+          <div class="journey-step reveal-up">
+            <span class="stage-title">Strategize</span>
+            <span class="stage-index">02</span>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="journey-card">
+              <p> Get intelligent recommendation for <span class="accent-brand">posting strategy</span> and initial <span class="accent-brand">posting plan</span> which will become better with engagement data as you move along.</p>
+            </div>
+          </div>
+          <div class="journey-step reveal-up">
+            <span class="stage-title">Create</span>
+            <span class="stage-index">03</span>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="journey-card">
+              <p>Use multi-agent powered <span class="accent-brand">content editor</span> to get posts tailored to your strategy, target audience and your brand tone.</p>
+            </div>
+          </div>
+          <div class="journey-step reveal-up">
+            <span class="stage-title">Engage</span>
+            <span class="stage-index">04</span>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="journey-card">
+              <p><span class="accent-brand">Monitor engagement</span> in real time, <span class="accent-brand">cross-post</span> top-performing content and see what resonates.</p>
+            </div>
+          </div>
+          <div class="journey-step reveal-up">
+            <span class="stage-title">Grow</span>
+            <span class="stage-index">05</span>
+            <span class="connector" aria-hidden="true"></span>
+            <div class="journey-card">
+              <p><span class="accent-brand">Strategy and planning algorithm</span> uses real-time analytics to optimize your social media presence.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution Demonstration -->
+  <section class="solution-demo">
+    <h2 class="reveal-up" style="font-size:72px;line-height:1.1;margin:0 auto 108px;font-weight:800;color:#fff;max-width:1500px;text-align:center">
+      BrandForge is a powerful facilitator for both business and personal brands.
+    </h2>
+    <div class="grid">
+      <div class="left panel">
+        <h3 class="panel-label reveal-up">Business Brand</h3>
+        <div class="media-card reveal-up">
+          <img src="aileen.svg" alt="Local small business">
+        </div>
+      </div>
+      <div class="right panel">
+        <h3 class="panel-label reveal-up">Personal Brand</h3>
+        <div class="media-card reveal-up">
+          <img src="marcus.svg" alt="Young consultant in front of the laptop">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market Potential --> 
+  <section class="market-section">
+    <div class="market container">
+      <h2 class="reveal-up">
+        A $500B+ Market at the Intersection of Creators, Social, and AI.
+      </h2>
+      <p class="reveal-up lead">
+        Explosive growth across the creator economy, social media management, and AI-powered marketing creates a massive opportunity for BrandForge.
+      </p>
+      <div class="pillars" style="display:grid;grid-template-columns:repeat(2,1fr);gap:32px;text-align:center;max-width:1100px;margin:0 auto">
+        <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0 0 12px;font-size:30px;color:#b6ff2e">$528B by 2030</h3>
+          <p style="margin:0;color:#e5e7eb">Creator economy, growing at 22.5% CAGR.</p>
+        </div>
+        <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0 0 12px;font-size:30px;color:#b6ff2e">$124B by 2032</h3>
+          <p style="margin:0;color:#e5e7eb">Social media management software market, ~21% CAGR.</p>
+        </div>
+        <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0 0 12px;font-size:30px;color:#b6ff2e">$8–9B by 2030</h3>
+          <p style="margin:0;color:#e5e7eb">AI in social media, mid-20s% CAGR.</p>
+        </div>
+        <div class="pillar-card" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0 0 12px;font-size:30px;color:#b6ff2e">207M creators worldwide</h3>
+          <p style="margin:0;color:#e5e7eb">And 57% of Gen Z aspire to be influencers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Licensing & Packaging -->
+  <section class="market-section">
+    <div class="market container">
+      <h2 class="reveal-up">Capturing Market Potential with Flexible Licensing &amp; Packaging</h2>
+      <p class="reveal-up lead">Tiered plans meet each customer segment where they are today, while opening expansion paths as they scale content operations.</p>
+      <div class="pillars" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;text-align:left;max-width:1200px;margin:0 auto">
+        <div class="pillar-card plan-card reveal-up" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0;font-size:26px;color:#b6ff2e">Free</h3>
+          <ul class="plan-list">
+            <li class="with-dot">1 connected social profile</li>
+            <li class="with-dot">Limited AI content drafts (10 / month)</li>
+            <li class="with-dot">Basic calendar (view only, no scheduling)</li>
+          </ul>
+          <div class="plan-price">$0/mo</div>
+        </div>
+        <div class="pillar-card plan-card reveal-up" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0;font-size:26px;color:#b6ff2e">Premium</h3>
+          <ul class="plan-list">
+            <li><strong>Target:</strong> individual creators, consultants, solopreneurs.</li>
+            <li class="with-dot">Up to 3 social profiles</li>
+            <li class="with-dot">Unlimited AI drafting & refinement</li>
+            <li class="with-dot">Visual generation (basic templates/stock integration)</li>
+            <li class="with-dot">Smart scheduling & cross-posting</li>
+            <li class="with-dot">Guided Brand Profile setup</li>	
+          </ul>
+          <div class="plan-price">$39/mo</div>
+        </div>
+        <div class="pillar-card plan-card reveal-up" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0;font-size:26px;color:#b6ff2e">Pro</h3>
+          <ul class="plan-list">
+            <li><strong>Target:</strong> small agencies, small businesses, advanced creators.</li>
+            <li class="with-dot">Up to 10 social profiles</li>
+            <li class="with-dot">Advanced visual branding with Canva/Figma integration</li>
+            <li class="with-dot">Team collaboration (roles/permissions, approvals)</li>
+            <li class="with-dot">Advanced analytics & self-learning</li>
+          </ul>
+          <div class="plan-price">$79/mo</div>
+        </div>
+        <div class="pillar-card plan-card reveal-up" style="background:#1e2a5c;border-radius:20px;padding:28px;box-shadow:0 12px 24px rgba(0,0,0,0.25)">
+          <h3 style="margin:0;font-size:26px;color:#b6ff2e">Agency/Ent</h3>
+          <ul class="plan-list">
+            <li><strong>Target:</strong> Enterprices, marketing agencies managing multiple clients.</li>
+            <li class="with-dot">Multi-brand management dashboards</li>
+            <li class="with-dot">White-label client reporting</li>
+            <li class="with-dot">Volume licensing (per seat or per client profile)</li>
+          </ul>
+          <div class="plan-price">Custom</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Competitive Edge -->
+  <section class="comparison" aria-labelledby="edge-title">
+    <div class="container">
+      <header class="reveal-up">
+        <h2 id="edge-title" style="color:#4775ff">BrandForge Has a Competitive Edge</h2>
+        <p class="lead">Four connected advantages that compound over time — from proprietary brand intelligence to a collaborative AI team that never sleeps.</p>
+      </header>
+      <div class="reveal-up">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Hootsuite</th>
+              <th>Jasper.ai</th>
+              <th>Canva</th>
+              <th>Taplio</th>
+              <th>BrandForge</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Brand Strategy</td>
+              <td>✕</td>
+              <td>✕</td>
+              <td>✕</td>
+              <td>✕</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>AI Copywriting</td>
+              <td>Basic</td>
+              <td>✓</td>
+              <td>✕</td>
+              <td>✓</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Visual Generation</td>
+              <td>✕</td>
+              <td>✕</td>
+              <td>✓</td>
+              <td>✕</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Personalization</td>
+              <td>✕</td>
+              <td>✕</td>
+              <td>Limited</td>
+              <td>Basic</td>
+              <td>✓</td>
+            </tr>
+            <tr>
+              <td>Scheduling</td>
+              <td>✓</td>
+              <td>✕</td>
+              <td>✕</td>
+              <td>Limited</td>
+              <td>✓</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Launch Plan Timeline -->
+  <section class="journey" aria-labelledby="launch-title">
+    <div class="container">
+      <header class="reveal-up">
+        <h2 id="launch-title" style="color:#4775ff">Launch Plan: Fast, Focused, Feedback-Driven</h2>
+        <p class="lead">A staged rollout that starts with real creators, iterates quickly, and bakes insight into every release.</p>
+      </header>
+      <div class="launch-track">
+        <div class="launch-grid">
+          <div class="launch-card reveal-up">
+            <h3 style="margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:#b6ff2e">Initial Launch (Beta)</h3>
+            <p>Closed beta with 10–20 creators &amp; SMBs from the core audience. Validate Brand Profile onboarding, AI post generation, calendar, and baseline visuals.</p>
+          </div>
+          <div class="launch-card reveal-up">
+            <h3 style="margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:#b6ff2e">Milestones</h3>
+            <p><strong>Month 1–2:</strong> beta feedback + rapid iteration.<br><strong>Month 3:</strong> public launch with Freemium + Premium tiers.<br><strong>Month 6:</strong> deliver Pro analytics &amp; advanced visuals.</p>
+          </div>
+          <div class="launch-card reveal-up">
+            <h3 style="margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:#b6ff2e">Success Metrics</h3>
+            <p><strong>Activation:</strong> % completing Brand Profile &amp; posting within 7 days.<br><strong>Retention:</strong> weekly active creators + posts per user.<br><strong>Growth:</strong> connected profiles and upgrade conversion.</p>
+          </div>
+          <div class="launch-card reveal-up">
+            <h3 style="margin:0 0 12px;font-size:18px;text-transform:uppercase;letter-spacing:.08em;color:#b6ff2e">Feedback Loop</h3>
+            <p>In-app surveys, interviews, and dashboards tracking time saved &amp; consistency gains. Advisory circle of creators &amp; SMB owners stewarding the roadmap.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Thank You -->
+  <section class="problem-section">
+    <div class="problem container" style="padding:160px 24px;text-align:center">
+      <h2 class="reveal-up" style="font-size:96px;margin:0;color:#fff">Thank You</h2>
+    </div>
+  </section>
+
+
+<main id="learn-more" class="container" role="main" aria-label="About BrandForge">
+    <section>
+      <h2 style="font-size:28px;margin:0 0 8px"></h2>
+      <p style="max-width:840px;color:#dbe5ff"></p>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> BrandForge. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    (function(){
+      const opts = { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0.1 };
+      const onEnter = (entries, obs) => {
+        entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target);} });
+      };
+      const io = new IntersectionObserver(onEnter, opts);
+      document.querySelectorAll('.reveal-up, .pillar-card').forEach(el => io.observe(el));
+    })();
+  </script>
+</body>
+</html>
